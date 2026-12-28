@@ -1,0 +1,434 @@
+.agenda {
+  background: #f3f9f5;
+  padding: 58px 0 65px;
+}
+.scheduler {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 28px;
+  align-items: flex-start;
+}
+.calendar,
+.booking-card {
+  background: white;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  padding: clamp(20px, 2.3vw, 34px);
+  min-width: 0;
+}
+.row-head,
+.range,
+.pros button,
+.reservation p,
+.actions {
+  display: flex;
+  align-items: center;
+}
+.row-head {
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.row-head h3 {
+  font-size: 1.23rem;
+  font-weight: 850;
+}
+.text-btn {
+  font-weight: 650;
+  color: var(--green);
+  font-size: 0.94rem;
+  text-decoration: underline;
+  text-decoration-color: #8ebeae;
+  text-underline-offset: 4px;
+}
+.text-btn:hover {
+  text-decoration-color: inherit;
+}
+.pros,
+.days,
+.times {
+  display: grid;
+  gap: 10px;
+}
+.pros {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 21px;
+}
+.pros button,
+.days button,
+.times button {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+  transition:
+    background-color 0.17s,
+    color 0.17s,
+    border-color 0.17s;
+}
+.pros button {
+  padding: 10px;
+  gap: 12px;
+  text-align: left;
+  line-height: 1.25;
+  font-weight: 650;
+}
+.pros .portrait {
+  width: 45px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.pros .photo2 {
+  background-position: 0 100%;
+}
+.calendar [aria-pressed="false"]:hover:enabled {
+  border-color: var(--green);
+  background: #f2faf6;
+}
+.pros [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 0.6px var(--green);
+  border-color: var(--green);
+  color: var(--green);
+  background: #effbf4;
+}
+.range {
+  gap: 6px;
+}
+.range span {
+  min-width: 9em;
+  text-align: center;
+  font-weight: 650;
+  font-size: 0.96rem;
+}
+.range span:first-letter,
+.result strong:first-letter {
+  text-transform: uppercase;
+}
+.calendar .bare:disabled {
+  opacity: 0.3;
+  background: none;
+}
+.days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0 0 28px;
+}
+.days button {
+  padding: 12px 0;
+  display: grid;
+  place-items: center;
+  line-height: 1.2;
+  gap: 5px;
+}
+.days span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+.days b {
+  font: 850 1.25rem/1.25 var(--head);
+}
+.days button:disabled {
+  background: #f6f8f7;
+  color: #819389;
+  border-color: #f0f4f1;
+}
+.times {
+  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+}
+.times button {
+  padding: 9px 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-radius: 11px;
+}
+.days [aria-pressed="true"]:enabled,
+.times [aria-pressed="true"] {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+.booking-card > p,
+.summary span,
+.reservation p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.booking-card > .hint {
+  font-size: 0.875rem;
+  text-align: center;
+}
+.summary {
+  display: grid;
+  gap: 16px;
+  padding: 20px 0;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.summary > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 12px;
+}
+.summary > div:first-child {
+  flex-direction: column;
+}
+.summary strong {
+  font-weight: 650;
+}
+.summary .total {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-size: 1.25rem;
+}
+.total strong {
+  font-weight: 800;
+}
+.total strong:last-child {
+  color: var(--green);
+}
+.booking-card .primary,
+dialog .primary {
+  width: 100%;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  border: none;
+  padding: 0;
+  border-radius: 26px;
+  width: min(485px, 92vw);
+  max-height: 91dvh;
+  color: inherit;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 90px #06311e33;
+}
+dialog::backdrop {
+  background: #0b2f25a6;
+  backdrop-filter: blur(3px);
+}
+.dialog-body {
+  padding: 32px;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.dialog-body h2 {
+  font-size: 1.8rem;
+  margin: 3px 32px 24px 0;
+  outline: none;
+}
+.close {
+  position: absolute;
+  top: 23px;
+  right: 20px;
+}
+.dialog-body label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.dialog-body input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #c9d9d0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 450;
+}
+.dialog-body input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 0;
+}
+.dialog-body .summary {
+  gap: 8px;
+  margin-top: 22px;
+  padding: 15px 0;
+}
+.dialog-body .total {
+  margin-top: 6px;
+  padding-top: 12px;
+}
+.error,
+.notice {
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin: 12px 0;
+  line-height: 1.4;
+  font-size: 0.94rem;
+}
+.error,
+.text-btn.danger {
+  color: #a52a33;
+}
+.error {
+  background: #fff1ef;
+}
+.notice {
+  background: #f1f7f3;
+  color: #385c4e;
+  margin: 0 0 16px;
+}
+.empty,
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.empty > svg,
+.result > svg {
+  color: var(--green);
+  width: 58px;
+  height: 58px;
+  stroke-width: 1.55;
+}
+.empty button {
+  margin: 10px 0;
+}
+.reservation {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.reservation h3 {
+  font-size: 1.27rem;
+}
+.reservation p {
+  margin-top: 9px;
+  gap: 8px;
+}
+.reservation p svg {
+  width: 16px;
+  height: 16px;
+}
+.actions {
+  margin-top: 22px;
+  gap: 22px;
+}
+.actions .outline {
+  padding: 10px 18px;
+  min-height: 42px;
+}
+.result {
+  margin: 20px 0;
+}
+.result .contact {
+  color: var(--green);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+@media (max-width: 1100px) {
+  .scheduler {
+    grid-template-columns: 1.7fr 1fr;
+    gap: 18px;
+  }
+  .pros button {
+    font-size: 0.94rem;
+    gap: 8px;
+  }
+  .pros .portrait {
+    width: 38px;
+  }
+  .pros,
+  .times,
+  .days {
+    gap: 8px;
+  }
+}
+@media (max-width: 900px) {
+  .scheduler {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    gap: 10px;
+  }
+  .booking-card .hint {
+    text-align: left;
+  }
+  .booking-card .primary {
+    width: 100%;
+  }
+}
+@media (max-width: 740px) {
+  .agenda {
+    padding: 38px 0;
+  }
+  .agenda h2 {
+    font-size: 1.9rem;
+  }
+  .calendar,
+  .booking-card {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+  .row-head h3 {
+    font-size: 1.1rem;
+  }
+  .calendar .text-btn,
+  .booking-card .text-btn {
+    font-size: 0.86rem;
+  }
+  .pros button {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    padding: 9px 6px;
+    font-size: 0.89rem;
+  }
+  .pros .portrait {
+    width: 42px;
+  }
+  .range {
+    gap: 0;
+  }
+  .range span {
+    font-size: 0.87rem;
+    min-width: 8em;
+  }
+  .range .bare {
+    width: 34px;
+    height: 36px;
+  }
+  .pros,
+  .days {
+    gap: 4px;
+  }
+  .days button {
+    padding: 9px 0;
+    border-radius: 9px;
+  }
+  .days span {
+    font-size: 0.81rem;
+  }
+  .days b {
+    font-size: 1.08rem;
+  }
+  .times {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  .times button {
+    padding: 10px 0;
+    font-size: 0.92rem;
+  }
+  .dialog-body {
+    padding: 24px 20px;
+  }
+  .dialog-body h2 {
+    font-size: 1.52rem;
+    margin-bottom: 18px;
+  }
+  .close {
+    top: 19px;
+    right: 10px;
+  }
+  .actions {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+}

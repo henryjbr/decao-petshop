@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <title>DeCão • Agenda local</title>
+  <script>
+    // Um arquivo local não tem uma origem HTTP. Envie apenas o sinal de disponibilidade.
+    if (location.hostname === "127.0.0.1" && parent !== window) {
+      parent.postMessage("decao-agenda-local", "*");
+    }
+  </script>
+</html>

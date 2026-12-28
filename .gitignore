@@ -1,0 +1,12 @@
+# Utilitários locais e pacotes de publicação
+/.ferramentas/
+/decao-deploy.tar
+/dist/
+/.vercel/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+Thumbs.db
+.DS_Store

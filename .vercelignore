@@ -1,0 +1,11 @@
+.ferramentas/
+decao-deploy.tar
+dist/
+agenda-decao/.git/
+agenda-decao/.next/
+agenda-decao/.vinext/
+agenda-decao/.wrangler/
+agenda-decao/.sites-runtime/
+agenda-decao/node_modules/
+agenda-decao/dist/
+agenda-decao/work/
